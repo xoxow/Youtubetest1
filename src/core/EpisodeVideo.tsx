@@ -60,7 +60,7 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({ episode: ep, safeZon
       : counting
         ? countUp({
             frame,
-            from: idx === 0 ? 0 : prevSrc?.value ?? 0,
+            from: stage.countFrom ?? (idx === 0 ? 0 : prevSrc?.value ?? 0),
             to: src.value,
             startFrame: state.startFrame,
             durationFrames: Math.round(tr * fps),

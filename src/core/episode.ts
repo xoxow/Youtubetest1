@@ -49,6 +49,8 @@ export type Stage = {
   camera: CameraSpec;
   sceneParams?: Record<string, number | string | boolean>;
   countMode?: "linear" | "log";
+  /** 카운트업 시작 값 (기본: 직전 단계 값). 같은 단위라도 다른 양일 때 지정 (예: 8.8배(하중) → 10배(크기)는 1부터) */
+  countFrom?: number;
   hud2?: Hud2;
   sfx?: "tick" | "whoosh" | "boom" | "none";
   /** 이 단계로 넘어가는 시간(초). 기본 1.4초 */

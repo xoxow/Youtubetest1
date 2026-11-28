@@ -21,7 +21,7 @@ stages = [
     {"atSec": 6, "value": 8.78, "valueText": "약 8.8", "unit": "배", "label": "잎꾼개미 최대 운반 (체중 대비)", "caption": "자기 몸무게의\n약 8.8배를 든다",
      "camera": cam(0.0012, 0.0045, 0.0105, yaw=36), "sceneParams": {"scale": 1, "cargo": LOAD, "sag": 0}, "countMode": "linear"},
     {"atSec": 10, "value": 10, "unit": "배", "label": "몸길이 5cm", "caption": "10배로\n키우면?", "estimate": True,
-     "camera": cam(0.004, 0.012, 0.06), "sceneParams": {"scale": 10, "cargo": 0, "sag": 0}, "transitionSec": 1.6},
+     "camera": cam(0.004, 0.012, 0.06), "sceneParams": {"scale": 10, "cargo": 0, "sag": 0}, "transitionSec": 1.6, "countFrom": 1},
     {"atSec": 13.5, "value": 100, "unit": "배", "label": "몸길이 50cm", "caption": "100배", "estimate": True,
      "camera": cam(0.04, 0.12, 0.6), "sceneParams": {"scale": 100, "cargo": 0, "sag": 0}, "transitionSec": 1.6},
     {"atSec": 17, "value": round(L), "unit": "배", "label": "몸길이 1.7m", "caption": "사람만 해졌다\n340배", "estimate": True, "compare": "person",

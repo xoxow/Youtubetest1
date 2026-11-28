@@ -87,7 +87,8 @@
         "cargo": 0,
         "sag": 0
       },
-      "transitionSec": 1.6
+      "transitionSec": 1.6,
+      "countFrom": 1
     },
     {
       "atSec": 13.5,
