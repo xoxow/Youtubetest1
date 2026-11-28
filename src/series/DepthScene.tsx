@@ -1,5 +1,5 @@
 // [깊이] 끝까지 가면 — 하강 카메라, 깊이에 따라 빛·안개가 바뀐다
-import React, { useLayoutEffect, useMemo, useRef } from "react";
+import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { random } from "remotion";
@@ -74,65 +74,57 @@ const Trench: React.FC<{ opacity: number }> = ({ opacity }) => {
 
 /** 바닥의 바위 (시드 고정 난수로 배치 → 매번 같은 결과) */
 const Rocks: React.FC = () => {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  const N = 60;
-  useLayoutEffect(() => {
-    const m = ref.current;
-    if (!m) return;
+  // 메시를 만들 때 바로 배치 → 첫 프레임부터 같은 결과 (effect로 배치하면 첫 프레임이 비어 있을 수 있음)
+  const mesh = useMemo(() => {
+    const N = 60;
+    const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: "#6b7280", flatShading: true, roughness: 1 }), N);
     const o = new THREE.Object3D();
     for (let i = 0; i < N; i++) {
       const r = 2 + random(`rock-r-${i}`) * 40;
       const a = random(`rock-a-${i}`) * Math.PI * 2;
-      const s = 0.3 + random(`rock-s-${i}`) * 2.2;
-      o.position.set(Math.cos(a) * r, -BOTTOM + s * 0.3, Math.sin(a) * r);
+      const sc = 0.3 + random(`rock-s-${i}`) * 2.2;
+      o.position.set(Math.cos(a) * r, -BOTTOM + sc * 0.3, Math.sin(a) * r);
       o.rotation.set(random(`rock-x-${i}`) * 3, random(`rock-y-${i}`) * 3, 0);
-      o.scale.set(s, s * 0.6, s);
+      o.scale.set(sc, sc * 0.6, sc);
       o.updateMatrix();
       m.setMatrixAt(i, o.matrix);
     }
     m.instanceMatrix.needsUpdate = true;
+    return m;
   }, []);
-  return (
-    <instancedMesh ref={ref} args={[undefined, undefined, N]}>
-      <icosahedronGeometry args={[1, 0]} />
-      <meshStandardMaterial color="#6b7280" flatShading roughness={1} />
-    </instancedMesh>
-  );
+  return <primitive object={mesh} />;
 };
 
 /** 마린 스노(떠다니는 입자): 카메라 주변 상자 안에서 카메라가 내려갈수록 위로 흘러간다 */
 const MarineSnow: React.FC<{ props: SceneProps; opacity: number }> = ({ props, opacity }) => {
-  const ref = useRef<THREE.InstancedMesh>(null);
   const N = 400;
   const { cam, frame } = props;
   const box = Math.min(Math.max(cam.distance * 1.6, 4), 80);
-  useLayoutEffect(() => {
-    const m = ref.current;
-    if (!m) return;
-    const o = new THREE.Object3D();
-    const c = cam.lookAt;
-    for (let i = 0; i < N; i++) {
-      const rx = random(`snow-x-${i}`);
-      const ry = random(`snow-y-${i}`);
-      const rz = random(`snow-z-${i}`);
-      // 상자 안 상대 위치 + 카메라 깊이에 따라 순환
-      const drift = frame * 0.002 * (0.5 + random(`snow-v-${i}`));
-      const fy = (((ry + c.y / box + drift) % 1) + 1) % 1;
-      o.position.set(c.x + (rx - 0.5) * box, c.y + (fy - 0.5) * box, c.z + (rz - 0.5) * box);
-      const s = box * 0.0025 * (0.5 + random(`snow-s-${i}`));
-      o.scale.set(s, s, s);
-      o.updateMatrix();
-      m.setMatrixAt(i, o.matrix);
-    }
-    m.instanceMatrix.needsUpdate = true;
-  });
-  if (opacity <= 0.01) return null;
-  return (
-    <instancedMesh ref={ref} args={[undefined, undefined, N]} frustumCulled={false}>
-      <icosahedronGeometry args={[1, 0]} />
-      <meshBasicMaterial color="#cfe8ff" transparent opacity={0.55 * opacity} />
-    </instancedMesh>
-  );
+  const mesh = useMemo(() => {
+    const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ color: "#cfe8ff", transparent: true, opacity: 0.55 }), N);
+    m.frustumCulled = false;
+    return m;
+  }, []);
+  // 렌더 중에 동기적으로 위치 갱신 (결정적 렌더링)
+  const o = new THREE.Object3D();
+  const c = cam.lookAt;
+  for (let i = 0; i < N; i++) {
+    const rx = random(`snow-x-${i}`);
+    const ry = random(`snow-y-${i}`);
+    const rz = random(`snow-z-${i}`);
+    // 상자 안 상대 위치 + 카메라 깊이에 따라 순환
+    const drift = frame * 0.002 * (0.5 + random(`snow-v-${i}`));
+    const fy = (((ry + c.y / box + drift) % 1) + 1) % 1;
+    o.position.set(c.x + (rx - 0.5) * box, c.y + (fy - 0.5) * box, c.z + (rz - 0.5) * box);
+    const s = box * 0.0025 * (0.5 + random(`snow-s-${i}`));
+    o.scale.set(s, s, s);
+    o.updateMatrix();
+    mesh.setMatrixAt(i, o.matrix);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+  (mesh.material as THREE.MeshBasicMaterial).opacity = 0.55 * opacity;
+  mesh.visible = opacity > 0.01;
+  return <primitive object={mesh} />;
 };
 
 /** 안개 색·거리를 깊이에 맞춰 매 프레임 갱신 */

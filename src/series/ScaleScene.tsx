@@ -1,5 +1,5 @@
 // [크기] 이게 커지면 — 물체를 배율만큼 키우고, 고정 크기 기준물(돌멩이·사람)과 나란히 비교
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useMemo } from "react";
 import * as THREE from "three";
 import { random } from "remotion";
 import type { SceneModule, SceneProps } from "./types";
@@ -108,11 +108,10 @@ const Cargo: React.FC<{ length: number; mass: number; sag: number; accent: strin
 
 /** 크기가 고정된 돌멩이 (1mm~10cm): 개미가 커질수록 상대적으로 작아져 보이는 기준 */
 const Pebbles: React.FC = () => {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  const N = 260;
-  useLayoutEffect(() => {
-    const m = ref.current;
-    if (!m) return;
+  // 메시를 만들 때 바로 배치 → 첫 프레임부터 같은 결과
+  const mesh = useMemo(() => {
+    const N = 260;
+    const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: "#ffffff", flatShading: true, roughness: 1 }), N);
     const o = new THREE.Object3D();
     for (let i = 0; i < N; i++) {
       const tier = i % 3; // 0: mm급, 1: cm급, 2: 10cm급
@@ -129,13 +128,9 @@ const Pebbles: React.FC = () => {
     }
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    return m;
   }, []);
-  return (
-    <instancedMesh ref={ref} args={[undefined, undefined, N]}>
-      <icosahedronGeometry args={[1, 0]} />
-      <meshStandardMaterial color="#ffffff" flatShading roughness={1} />
-    </instancedMesh>
-  );
+  return <primitive object={mesh} />;
 };
 
 const Scene: React.FC<SceneProps> = (props) => {
