@@ -99,6 +99,11 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({ episode: ep, safeZon
         camera={{ fov: cam.fov, position: cam.pos.toArray(), near: cam.near, far: cam.far }}
         gl={{ antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true }}
         style={{ position: "absolute", inset: 0 }}
+        // 결정적 렌더링: three.js는 그리는 순서를 물체 id(생성 순서)로 정렬하는데,
+        // 병렬 렌더 탭마다 생성 이력이 달라 순서가 바뀐다 → 정렬을 끄고 장면 트리 순서대로 그린다
+        onCreated={({ gl }) => {
+          gl.sortObjects = false;
+        }}
       >
         <CameraRig cam={cam} />
         <mod.Scene {...sceneProps} />
