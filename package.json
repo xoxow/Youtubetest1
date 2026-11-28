@@ -1,0 +1,27 @@
+{
+  "name": "shorts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "3D 체감 지식 숏츠 (Remotion + three.js)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:hello": "remotion render HelloShort out/hello.mp4",
+    "check:determinism": "bash scripts/check-determinism.sh HelloShort",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "pretendard": "1.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}
