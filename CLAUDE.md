@@ -220,3 +220,9 @@ shorts/
 - 5단계: BGM·효과음(직접 합성) 적용, 비네트는 CSS로 구현. **@react-three/postprocessing은 Remotion ThreeCanvas에서 빈 화면으로 렌더되는 문제가 있어 제거**했다(원인 미규명 → 다시 시도할 때 먼저 조사). Theatre.js·내레이션·Whisper는 미착수.
 - 계산이 들어간 에피소드 JSON은 `scripts/gen/*.py`로 생성한다(계산식 보존). JSON을 직접 고치지 말고 생성 스크립트를 고칠 것.
 - 렌더는 소프트웨어 GL(swangle)이라 40초 1편에 수 분이 걸린다.
+- 결정적 렌더링에서 배운 것 (새 장면을 만들 때 지킬 것):
+  1. InstancedMesh 등 three 객체의 배치는 `useLayoutEffect`가 아니라 **렌더 중 동기적으로** 갱신한다 (effect는 화면을 그린 뒤 반영돼 직전 프레임 상태가 섞임).
+  2. `gl.sortObjects = false` (EpisodeVideo에서 설정): three.js의 그리기 순서 정렬은 객체 id(생성 이력)에 의존해 병렬 렌더 탭마다 달라진다. 투명 물체는 JSX 순서대로 그려지므로 뒤쪽 물체를 먼저 적는다.
+  3. HUD·자막·이름표 같은 HTML 오버레이에 **CSS transform 애니메이션 금지** (헤드리스 캡처에서 합성 레이어 갱신이 늦어 이전 프레임이 찍힘). 위치·크기는 left/top/margin/font-size로.
+  4. 검증은 `bash scripts/check-determinism-png.sh <id>` (PNG 비교). MP4 비교는 인코더 레이트 컨트롤 때문에 작은 입력 차이가 수백 프레임으로 번져 판정이 부정확하다.
+  - 현재 남은 차이: 커피 편 23프레임에서 자막 테두리 둥근 모서리 픽셀 1개, 밝기 차 3/255 (Chrome 래스터화 수준, 육안 불가).
