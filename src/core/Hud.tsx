@@ -18,7 +18,8 @@ type Props = {
 };
 
 /** 화면 상단 고정 수치판. 큰 숫자 + 단위 + 작은 라벨. 모든 시리즈 공통. */
-export const Hud: React.FC<Props> = ({ value = 0, text, unit, label, accent, format = (v) => formatKorean(v), secondary, opacity = 1, pulse = 0 }) => (
+export const Hud: React.FC<Props> = ({ value = 0, text, unit, label, accent, format = (v) => formatKorean(v), secondary, opacity = 1, pulse = 0 }) =>
+  opacity <= 0 ? null : (
   <div
     style={{
       position: "absolute",
@@ -31,10 +32,11 @@ export const Hud: React.FC<Props> = ({ value = 0, text, unit, label, accent, for
       opacity,
     }}
   >
-    <div style={{ display: "flex", alignItems: "baseline", gap: 14, whiteSpace: "nowrap", transform: `scale(${1 + pulse * 0.06})`, transformOrigin: "left bottom" }}>
+    {/* transform 대신 글자 크기로 강조 (transform 레이어는 헤드리스 캡처에서 갱신이 늦어 프레임이 흔들릴 수 있음) */}
+    <div style={{ display: "flex", alignItems: "baseline", gap: 14, whiteSpace: "nowrap", height: 140 }}>
       <span
         style={{
-          fontSize: 132,
+          fontSize: Math.round(132 * (1 + pulse * 0.06)),
           fontWeight: 800,
           lineHeight: 1,
           color: accent,

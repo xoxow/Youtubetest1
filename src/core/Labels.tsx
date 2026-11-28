@@ -33,9 +33,10 @@ export const Labels: React.FC<{ cam: CameraState; markers: Marker[] }> = ({ cam,
           key={m.id}
           style={{
             position: "absolute",
-            left: x,
-            top: y,
-            transform: `translate(${left ? "-100%" : "0"}, -50%)`,
+            // transform 없이 배치: 왼쪽 이름표는 right 기준, 세로는 높이(약 52px)의 절반만큼 올림
+            ...(left ? { right: VIDEO.width - x } : { left: x }),
+            top: Math.round(y - 26),
+            height: 52,
             opacity: m.opacity,
             display: "flex",
             alignItems: "center",

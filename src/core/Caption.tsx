@@ -35,7 +35,8 @@ export const Caption: React.FC<Props> = ({ text, startFrame, estimate = false, t
         display: "flex",
         justifyContent: "center",
         opacity: Math.min(1, t * 1.5),
-        transform: `translateY(${(1 - t) * 30}px) scale(${0.9 + 0.1 * t})`,
+        // transform 대신 위치 이동만 (결정적 캡처를 위해 별도 합성 레이어를 만들지 않는다)
+        marginTop: Math.round((1 - t) * 30),
       }}
     >
       <div
