@@ -1,0 +1,384 @@
+{
+  "id": "depth-mariana",
+  "series": "depth",
+  "title": "마리아나 해구 끝까지 가면?",
+  "durationSec": 40,
+  "hud": {
+    "format": "comma",
+    "unit": "m"
+  },
+  "hook": {
+    "caption": "마리아나 해구\n끝까지 가면?",
+    "previewStage": 8
+  },
+  "stages": [
+    {
+      "atSec": 2,
+      "value": 40,
+      "unit": "m",
+      "label": "표층 · 레저 스쿠버 한계",
+      "hud2": {
+        "label": "수압",
+        "value": 5,
+        "text": "약 5",
+        "unit": "기압"
+      },
+      "caption": "40m\n레저 스쿠버 한계",
+      "camera": {
+        "fit": {
+          "center": [
+            0.8,
+            -40,
+            0
+          ],
+          "height": 4.5,
+          "yawDeg": 32,
+          "pitchDeg": -6
+        }
+      },
+      "sceneParams": {
+        "depth_m": 40,
+        "diagram": 0,
+        "everest": 0
+      },
+      "compare": "diver"
+    },
+    {
+      "atSec": 6,
+      "value": 200,
+      "unit": "m",
+      "label": "유광층 끝",
+      "hud2": {
+        "label": "수압",
+        "value": 21,
+        "text": "약 21",
+        "unit": "기압"
+      },
+      "caption": "200m\n햇빛이 거의 끝난다",
+      "camera": {
+        "fit": {
+          "center": [
+            0.8,
+            -200,
+            0
+          ],
+          "height": 4.5,
+          "yawDeg": 32,
+          "pitchDeg": -6
+        }
+      },
+      "sceneParams": {
+        "depth_m": 200,
+        "diagram": 0,
+        "everest": 0
+      },
+      "transitionSec": 1.6
+    },
+    {
+      "atSec": 10,
+      "value": 332,
+      "unit": "m",
+      "label": "스쿠버 세계 기록 332.35m",
+      "hud2": {
+        "label": "수압",
+        "value": 34,
+        "text": "약 34",
+        "unit": "기압"
+      },
+      "caption": "332m\n스쿠버 세계 기록",
+      "camera": {
+        "fit": {
+          "center": [
+            0.8,
+            -332,
+            0
+          ],
+          "height": 4.5,
+          "yawDeg": 32,
+          "pitchDeg": -6
+        }
+      },
+      "sceneParams": {
+        "depth_m": 332,
+        "diagram": 0,
+        "everest": 0
+      },
+      "compare": "recordDiver"
+    },
+    {
+      "atSec": 14,
+      "value": 1000,
+      "unit": "m",
+      "label": "무광층 시작",
+      "hud2": {
+        "label": "수압",
+        "value": 100,
+        "text": "약 100",
+        "unit": "기압"
+      },
+      "caption": "1,000m\n완전한 어둠",
+      "camera": {
+        "fit": {
+          "center": [
+            0.8,
+            -1000,
+            0
+          ],
+          "height": 4.5,
+          "yawDeg": 32,
+          "pitchDeg": -6
+        }
+      },
+      "sceneParams": {
+        "depth_m": 1000,
+        "diagram": 0,
+        "everest": 0
+      },
+      "transitionSec": 1.8
+    },
+    {
+      "atSec": 18,
+      "value": 4000,
+      "unit": "m",
+      "label": "심해저층 시작",
+      "hud2": {
+        "label": "수압",
+        "value": 400,
+        "text": "약 400",
+        "unit": "기압"
+      },
+      "caption": "4,000m\n수압 약 400기압",
+      "camera": {
+        "fit": {
+          "center": [
+            0.8,
+            -4000,
+            0
+          ],
+          "height": 4.5,
+          "yawDeg": 32,
+          "pitchDeg": -6
+        }
+      },
+      "sceneParams": {
+        "depth_m": 4000,
+        "diagram": 0,
+        "everest": 0
+      },
+      "transitionSec": 2.0
+    },
+    {
+      "atSec": 21.5,
+      "value": 6957,
+      "unit": "m",
+      "label": "덤보문어 최심 관찰 (2020)",
+      "hud2": {
+        "label": "수압",
+        "value": 690,
+        "text": "약 690",
+        "unit": "기압"
+      },
+      "caption": "6,957m\n문어가 산다",
+      "camera": {
+        "fit": {
+          "center": [
+            0.8,
+            -6957,
+            0
+          ],
+          "height": 1.6,
+          "yawDeg": 32,
+          "pitchDeg": -6
+        }
+      },
+      "sceneParams": {
+        "depth_m": 6957,
+        "diagram": 0,
+        "everest": 0
+      },
+      "compare": "dumbo",
+      "transitionSec": 1.8
+    },
+    {
+      "atSec": 25,
+      "value": 8178,
+      "unit": "m",
+      "label": "꼼치 최심 촬영",
+      "hud2": {
+        "label": "수압",
+        "value": 810,
+        "text": "약 810",
+        "unit": "기압"
+      },
+      "caption": "8,178m\n물고기 최심 촬영",
+      "camera": {
+        "fit": {
+          "center": [
+            0.8,
+            -8178,
+            0
+          ],
+          "height": 1.4,
+          "yawDeg": 32,
+          "pitchDeg": -6
+        }
+      },
+      "sceneParams": {
+        "depth_m": 8178,
+        "diagram": 0,
+        "everest": 0
+      },
+      "compare": "snailfish",
+      "transitionSec": 1.6
+    },
+    {
+      "atSec": 28.5,
+      "value": 10935,
+      "unit": "m",
+      "label": "챌린저 해연 바닥",
+      "hud2": {
+        "label": "수압",
+        "value": 1100,
+        "text": "약 1,100",
+        "unit": "기압"
+      },
+      "caption": "10,935m\n드디어 바닥",
+      "camera": {
+        "fit": {
+          "center": [
+            0.8,
+            -10935,
+            0
+          ],
+          "height": 14,
+          "yawDeg": 24,
+          "pitchDeg": -6
+        }
+      },
+      "sceneParams": {
+        "depth_m": 10935,
+        "diagram": 0,
+        "everest": 0
+      },
+      "transitionSec": 1.8
+    },
+    {
+      "atSec": 31.5,
+      "unit": "m",
+      "label": "10,935 − 8,848.86 ≈ 2,086m",
+      "hud2": {
+        "label": "수압",
+        "value": 1100,
+        "text": "약 1,100",
+        "unit": "기압"
+      },
+      "camera": {
+        "fit": {
+          "center": [
+            -900,
+            -5200,
+            0
+          ],
+          "height": 13600,
+          "yawDeg": 0,
+          "pitchDeg": 0
+        }
+      },
+      "sceneParams": {
+        "depth_m": 10935,
+        "diagram": 1,
+        "everest": 1
+      },
+      "transitionSec": 2.4,
+      "sfx": "none"
+    },
+    {
+      "atSec": 35,
+      "unit": "m",
+      "label": "트리에스테호 · 1960년",
+      "hud2": {
+        "label": "수압",
+        "value": 1100,
+        "text": "약 1,100",
+        "unit": "기압"
+      },
+      "caption": "1960년 사람이\n처음 도달했다",
+      "camera": {
+        "fit": {
+          "center": [
+            -500,
+            -5400,
+            0
+          ],
+          "height": 13000,
+          "yawDeg": -6,
+          "pitchDeg": 2
+        }
+      },
+      "sceneParams": {
+        "depth_m": 10935,
+        "diagram": 1,
+        "everest": 1
+      },
+      "transitionSec": 1.8
+    }
+  ],
+  "climax": {
+    "atSec": 31.5,
+    "caption": "에베레스트를 넣어도\n2,086m가 남는다"
+  },
+  "endingAtSec": 38,
+  "sources": [
+    {
+      "claim": "챌린저 해연 깊이",
+      "value": "10,935 m (±6 m), Greenaway et al. 2021",
+      "url": "https://repository.library.noaa.gov/view/noaa/33477"
+    },
+    {
+      "claim": "수압 규칙: 약 10.06 m(33 ft)마다 1기압",
+      "url": "https://oceanservice.noaa.gov/facts/pressure.html"
+    },
+    {
+      "claim": "해양 층 경계 (유광층 0~200 m, 무광층 1,000 m~, 심해저층 4,000 m~, 초심해 6,000 m~)",
+      "url": "https://noaa.gov/jetstream/ocean/layers-of-ocean"
+    },
+    {
+      "claim": "빛: 200 m 아래로 유의미한 빛이 거의 없고 1,000 m 아래는 완전한 암흑",
+      "url": "https://oceanservice.noaa.gov/facts/light_travel.html"
+    },
+    {
+      "claim": "레크리에이션 스쿠버 한계 40 m (RSTC, 2차)",
+      "url": "https://en.wikipedia.org/wiki/Deep_diving"
+    },
+    {
+      "claim": "스쿠버 최고 기록 332.35 m (2014, Ahmed Gabr)",
+      "url": "https://guinnessworldrecords.com/world-records/deepest-scuba-dive-in-sea-water"
+    },
+    {
+      "claim": "덤보문어 최심 관찰 6,957 m (2020)",
+      "url": "https://www.guinnessworldrecords.com/world-records/83167-deepest-octopus"
+    },
+    {
+      "claim": "마리아나 꼼치 최심 촬영 8,178 m",
+      "url": "https://www.hawaii.edu/news/2017/11/29/theres-a-deeper-fish-in-the-sea/"
+    },
+    {
+      "claim": "에베레스트 높이 8,848.86 m",
+      "url": "https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres"
+    },
+    {
+      "claim": "트리에스테호 1960년 1월 23일 첫 유인 도달",
+      "url": "https://en.wikipedia.org/wiki/Bathyscaphe_Trieste"
+    }
+  ],
+  "estimates": [
+    "수압은 해수 밀도를 일정하게 가정한 근사값(절대압, 대기압 포함). 바닥은 '약 1,100기압'으로 반올림",
+    "해구 단면 모양, 생물·다이버 모델의 크기와 모양은 단순화한 표현",
+    "에베레스트 높이는 해수면 기준이므로 '바닥에 세운다'는 비교는 단순화"
+  ],
+  "calc": [
+    "절대압(기압) = 1 + 깊이/10.06 → 40m 5.0, 200m 20.9, 332m 34.0, 1,000m 100.4, 4,000m 398.6, 6,957m 692.6, 8,178m 813.9, 10,935m 1088.0",
+    "바닥 수압: 단순 규칙 1,088기압과 실제 추정 1,086 bar가 약 1.5% 차이 → 영상 표기 '약 1,100기압'",
+    "에베레스트를 넣으면 남는 깊이 = 10,935 − 8,848.86 = 2086.14m → 약 2,086m (±6m 오차)"
+  ]
+}

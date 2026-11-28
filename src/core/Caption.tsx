@@ -10,12 +10,14 @@ type Props = {
   estimate?: boolean;
   /** 화면 위에서부터의 세로 위치(px). 기본은 세이프존 위쪽. */
   top?: number;
+  /** 강조 자막 (클라이맥스): 포인트 컬러 테두리 */
+  accent?: string;
 };
 
 const ENTER = 8; // 등장에 걸리는 프레임 수
 
 /** 큰 자막: 한 줄 10자 안팎, 최대 2줄. 외곽선 + 반투명 배경. */
-export const Caption: React.FC<Props> = ({ text, startFrame, estimate = false, top }) => {
+export const Caption: React.FC<Props> = ({ text, startFrame, estimate = false, top, accent }) => {
   const frame = useCurrentFrame();
   const t = interpolate(frame, [startFrame, startFrame + ENTER], [0, 1], {
     extrapolateLeft: "clamp",
@@ -43,11 +45,13 @@ export const Caption: React.FC<Props> = ({ text, startFrame, estimate = false, t
           padding: "18px 34px",
           borderRadius: 28,
           background: "rgba(0,0,0,0.42)",
+          border: accent ? `5px solid ${accent}` : "none",
           fontSize: 92,
           fontWeight: 800,
           lineHeight: 1.18,
           textAlign: "center",
           wordBreak: "keep-all",
+          whiteSpace: "pre-line",
           color: COLORS.text,
           WebkitTextStroke: `10px ${COLORS.outline}`,
           paintOrder: "stroke fill",

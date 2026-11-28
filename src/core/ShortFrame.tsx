@@ -10,15 +10,17 @@ type Props = {
   children: React.ReactNode;
   /** 지정하지 않으면 Studio 미리보기에서만 켜지고 렌더 시엔 꺼진다. */
   showSafeZone?: boolean;
+  /** 배경 CSS를 장면이 직접 정할 때 */
+  background?: string;
 };
 
 /** 1080×1920 캔버스: 남색 그라데이션 배경 + (개발용) 세이프존 가이드. */
-export const ShortFrame: React.FC<Props> = ({ accent, children, showSafeZone }) => {
+export const ShortFrame: React.FC<Props> = ({ accent, children, showSafeZone, background }) => {
   const guide = showSafeZone ?? !getRemotionEnvironment().isRendering;
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(120% 70% at 50% 30%, ${COLORS.bgTop} 0%, ${COLORS.bgBottom} 100%)`,
+        background: background ?? `radial-gradient(120% 70% at 50% 30%, ${COLORS.bgTop} 0%, ${COLORS.bgBottom} 100%)`,
         fontFamily: FONT_FAMILY,
         color: COLORS.text,
         overflow: "hidden",

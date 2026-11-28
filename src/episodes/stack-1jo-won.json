@@ -1,0 +1,117 @@
+{
+  "id": "stack-1jo-won",
+  "series": "stack",
+  "title": "1조 원을 5만원권으로 쌓으면?",
+  "durationSec": 40,
+  "hud": { "format": "korean", "unit": "원" },
+  "hook": { "caption": "5만원권으로\n1조 원을 쌓으면?", "previewStage": 5 },
+  "stages": [
+    {
+      "atSec": 2,
+      "value": 100000000,
+      "label": "5만원권 2,000장",
+      "hud2": { "label": "높이", "text": "22", "unit": "cm" },
+      "caption": "1억 원 = 22cm\n손 한 뼘 정도",
+      "estimate": true,
+      "compare": "hand",
+      "camera": { "fit": { "center": [0.08, 0.11, 0], "height": 0.27, "yawDeg": 22, "pitchDeg": 14 } },
+      "sceneParams": { "height_m": 0.22 }
+    },
+    {
+      "atSec": 7.5,
+      "value": 1000000000,
+      "label": "5만원권 2만 장",
+      "hud2": { "label": "높이", "text": "2.2", "unit": "m" },
+      "caption": "10억 원\n사람 키보다 높다",
+      "estimate": true,
+      "compare": "person",
+      "camera": { "fit": { "center": [0.32, 1.15, 0], "height": 2.5, "yawDeg": 16, "pitchDeg": 8 } },
+      "sceneParams": { "height_m": 2.2 }
+    },
+    {
+      "atSec": 13,
+      "value": 10000000000,
+      "label": "5만원권 20만 장",
+      "hud2": { "label": "높이", "value": 22, "unit": "m" },
+      "caption": "100억 원\n아파트 약 8층",
+      "estimate": true,
+      "compare": "apartment",
+      "camera": { "fit": { "center": [6.5, 12, 0], "height": 27, "yawDeg": 14, "pitchDeg": 8 } },
+      "sceneParams": { "height_m": 22 }
+    },
+    {
+      "atSec": 18.5,
+      "value": 100000000000,
+      "label": "5만원권 200만 장",
+      "hud2": { "label": "높이", "value": 220, "unit": "m" },
+      "caption": "1,000억 원\n63빌딩 턱밑",
+      "compare": "building63",
+      "camera": { "fit": { "center": [32, 128, 0], "height": 275, "yawDeg": 10, "pitchDeg": 7 } },
+      "sceneParams": { "height_m": 220 }
+    },
+    {
+      "atSec": 24,
+      "value": 1000000000000,
+      "label": "5만원권 2,000만 장",
+      "hud2": { "label": "높이", "value": 2200, "unit": "m" },
+      "caption": "1조 원\n한라산보다 높다",
+      "compare": ["hallasan", "lotte"],
+      "camera": { "fit": { "center": [950, 1150, 0], "height": 2600, "yawDeg": 6, "pitchDeg": 6 } },
+      "sceneParams": { "height_m": 2200 },
+      "transitionSec": 1.8
+    },
+    {
+      "atSec": 27.5,
+      "label": "2,200m ÷ 554.5m ≈ 4",
+      "hud2": { "label": "높이", "value": 2200, "unit": "m" },
+      "caption": "롯데월드타워\n약 4개 높이",
+      "compare": ["hallasan", "lotte"],
+      "camera": { "fit": { "center": [450, 1150, 0], "height": 2450, "yawDeg": -8, "pitchDeg": 5 } },
+      "sceneParams": { "height_m": 2200 },
+      "sfx": "tick"
+    },
+    {
+      "atSec": 30,
+      "label": "에베레스트 높이의 약 25%",
+      "hud2": { "label": "높이", "value": 2200, "unit": "m" },
+      "compare": ["everest", "hallasan", "lotte"],
+      "camera": { "fit": { "center": [-3300, 4500, 0], "height": 9900, "yawDeg": 4, "pitchDeg": 5 } },
+      "sceneParams": { "height_m": 2200 },
+      "transitionSec": 2.2,
+      "sfx": "none"
+    },
+    {
+      "atSec": 34,
+      "label": "1장 0.97g × 2,000만 장",
+      "hud2": { "label": "무게", "text": "약 19.4", "unit": "톤" },
+      "caption": "무게는\n약 19.4톤",
+      "compare": ["hallasan", "lotte"],
+      "camera": { "fit": { "center": [700, 1150, 0], "height": 2700, "yawDeg": -12, "pitchDeg": 8 } },
+      "sceneParams": { "height_m": 2200 },
+      "transitionSec": 1.8
+    }
+  ],
+  "climax": { "atSec": 30, "caption": "그래도 에베레스트의\n4분의 1" },
+  "endingAtSec": 38,
+  "sources": [
+    { "claim": "5만원권 가로×세로", "value": "154 × 68 mm", "url": "https://www.bok.or.kr/portal/main/contents.do?menuNo=200017" },
+    { "claim": "5만원권 두께·무게 (한국은행 수치 인용 보도, 2차)", "value": "0.11 mm, 0.97 g", "url": "https://view.asiae.co.kr/en/article/2023031712430287232" },
+    { "claim": "63빌딩 건축 높이", "value": "249.6 m", "url": "https://skyscrapercenter.com/building/kli-63-building/891" },
+    { "claim": "롯데월드타워 건축 높이", "value": "554.5 m", "url": "https://www.skyscrapercenter.com/building/lotte-world-tower/88" },
+    { "claim": "한라산 높이", "value": "1,947 m", "url": "https://en.wikipedia.org/wiki/Hallasan" },
+    { "claim": "에베레스트 높이 (2020 네팔·중국 공동 발표)", "value": "8,848.86 m", "url": "https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres" }
+  ],
+  "estimates": [
+    "손 크기(약 20cm), 사람 키 170cm, 아파트 층고 약 2.8m는 출처 미확보 기준값",
+    "지폐 두께 0.11mm는 반올림값이고 압축·공기층을 반영하지 않아 실제 높이는 ±5% 정도 달라질 수 있음",
+    "산의 밑면 폭은 화면 구성을 위한 단순화 (높이만 실제 값)"
+  ],
+  "calc": [
+    "장 수 = 금액 / 50,000 → 1억 2,000장, 10억 2만 장, 100억 20만 장, 1,000억 200만 장, 1조 2,000만 장",
+    "높이 = 장 수 × 0.11mm → 0.22m, 2.2m, 22m, 220m, 2,200m",
+    "무게 = 2,000만 장 × 0.97g = 19,400kg = 19.4t",
+    "아파트 층수 = 22m / 2.8m ≈ 7.9층 → 약 8층 [추정]",
+    "롯데월드타워 배수 = 2,200 / 554.5 ≈ 3.97 → 약 4개",
+    "에베레스트 대비 = 2,200 / 8,848.86 ≈ 0.249 → 약 4분의 1(약 25%)"
+  ]
+}

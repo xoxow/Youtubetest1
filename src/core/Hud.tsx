@@ -3,16 +3,22 @@ import { COLORS, SAFE_ZONE } from "./theme";
 import { formatKorean } from "./format";
 
 type Props = {
-  value: number;
+  value?: number;
+  /** 지정하면 숫자 대신 이 글자를 표시 (범위 표기 등) */
+  text?: string;
   unit: string;
   label?: string;
   accent: string;
-  /** 숫자 표기 방식을 바꾸고 싶을 때 (기본: 한국식 조·억·만) */
   format?: (v: number) => string;
+  /** 보조 수치 한 줄 (예: 깊이 HUD 아래 수압) */
+  secondary?: { text: string; unit?: string; label?: string };
+  opacity?: number;
+  /** 값이 바뀌는 순간 살짝 커지는 효과 (0~1) */
+  pulse?: number;
 };
 
 /** 화면 상단 고정 수치판. 큰 숫자 + 단위 + 작은 라벨. 모든 시리즈 공통. */
-export const Hud: React.FC<Props> = ({ value, unit, label, accent, format = formatKorean }) => (
+export const Hud: React.FC<Props> = ({ value = 0, text, unit, label, accent, format = (v) => formatKorean(v), secondary, opacity = 1, pulse = 0 }) => (
   <div
     style={{
       position: "absolute",
@@ -22,9 +28,10 @@ export const Hud: React.FC<Props> = ({ value, unit, label, accent, format = form
       display: "flex",
       flexDirection: "column",
       alignItems: "flex-start",
+      opacity,
     }}
   >
-    <div style={{ display: "flex", alignItems: "baseline", gap: 16, whiteSpace: "nowrap" }}>
+    <div style={{ display: "flex", alignItems: "baseline", gap: 14, whiteSpace: "nowrap", transform: `scale(${1 + pulse * 0.06})`, transformOrigin: "left bottom" }}>
       <span
         style={{
           fontSize: 132,
@@ -33,15 +40,22 @@ export const Hud: React.FC<Props> = ({ value, unit, label, accent, format = form
           color: accent,
           fontVariantNumeric: "tabular-nums",
           letterSpacing: -2,
-          textShadow: "0 6px 24px rgba(0,0,0,0.5)",
+          textShadow: "0 6px 24px rgba(0,0,0,0.55)",
         }}
       >
-        {format(value)}
+        {text ?? format(value)}
       </span>
-      <span style={{ fontSize: 64, fontWeight: 800, color: COLORS.text }}>{unit}</span>
+      <span style={{ fontSize: 64, fontWeight: 800, color: COLORS.text, textShadow: "0 4px 16px rgba(0,0,0,0.6)" }}>{unit}</span>
     </div>
     {label ? (
-      <div style={{ marginTop: 14, fontSize: 40, fontWeight: 700, color: COLORS.textDim }}>{label}</div>
+      <div style={{ marginTop: 14, fontSize: 40, fontWeight: 700, color: COLORS.textDim, textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>{label}</div>
+    ) : null}
+    {secondary ? (
+      <div style={{ marginTop: 10, display: "flex", alignItems: "baseline", gap: 10, whiteSpace: "nowrap", textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>
+        {secondary.label ? <span style={{ fontSize: 36, fontWeight: 700, color: COLORS.textDim }}>{secondary.label}</span> : null}
+        <span style={{ fontSize: 56, fontWeight: 800, color: COLORS.text, fontVariantNumeric: "tabular-nums" }}>{secondary.text}</span>
+        {secondary.unit ? <span style={{ fontSize: 36, fontWeight: 700, color: COLORS.textDim }}>{secondary.unit}</span> : null}
+      </div>
     ) : null}
   </div>
 );

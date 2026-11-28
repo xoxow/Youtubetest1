@@ -2,7 +2,7 @@
 # 같은 Composition을 두 번 렌더해 영상 프레임이 완전히 같은지 비교한다.
 # MP4 파일 해시는 인코더 메타데이터 때문에 다를 수 있으므로 프레임별 MD5(framemd5)로 판정.
 set -euo pipefail
-COMP="${1:-HelloShort}"
+COMP="${1:-stack-1jo-won}"
 mkdir -p out/determinism
 for i in 1 2; do
   npx remotion render "$COMP" "out/determinism/${COMP}-$i.mp4" --log=error

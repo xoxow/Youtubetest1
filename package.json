@@ -5,8 +5,10 @@
   "description": "3D 체감 지식 숏츠 (Remotion + three.js)",
   "scripts": {
     "studio": "remotion studio",
+    "render": "bash scripts/render-all.sh",
     "render:hello": "remotion render HelloShort out/hello.mp4",
-    "check:determinism": "bash scripts/check-determinism.sh HelloShort",
+    "check:determinism": "bash scripts/check-determinism.sh",
+    "make:audio": "bash scripts/make-audio.sh",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
